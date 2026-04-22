@@ -28,7 +28,11 @@ import {
     Pagination,
     Dialog,
     FormItem,
-    Form,Popover
+    Form,
+    Popover,
+    Tooltip,
+    RadioGroup,
+    RadioButton
 } from 'element-ui'
 
 Vue.use(Container)
@@ -59,6 +63,9 @@ Vue.use(Dialog)
 Vue.use(Form)
 Vue.use(FormItem)
 Vue.use(Popover)
+Vue.use(Tooltip)
+Vue.use(RadioGroup)
+Vue.use(RadioButton)
 
 //原型链挂载
 Vue.prototype.$message = Message

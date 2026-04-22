@@ -176,7 +176,7 @@ export default {
     methods: {
         // 播放歌曲
         playSong(row) {
-            this.$emit('setSongListInfo', this.songListInfo, row.id);
+            this.$emit('setSongListInfo', this.songListInfo, row.id, row);
         },
         // 取消收藏
         removeFavorite(index) {

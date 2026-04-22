@@ -38,7 +38,9 @@
                 <el-table-column label="播放次数" prop="playCount" width="100" align="center"></el-table-column>
                 <el-table-column label="操作" width="100" align="center">
                     <template slot-scope="scope">
-                        <el-button size="mini" type="primary" @click="playSong(scope.row)">播放</el-button>
+                        <el-tooltip content="播放" placement="top">
+                            <el-button size="mini" icon="el-icon-video-play" class="action-btn play-btn" @click="playSong(scope.row)" circle></el-button>
+                        </el-tooltip>
                     </template>
                 </el-table-column>
             </el-table>
@@ -249,6 +251,10 @@ export default {
         }
     },
     computed: {
+        // 所有歌曲的ID列表
+        songListInfo() {
+            return this.recentSongs.map(song => song.id);
+        },
         // 根据筛选条件过滤歌曲
         filteredSongs() {
             const today = '2026-04-22';
@@ -273,7 +279,7 @@ export default {
     methods: {
         // 播放歌曲
         playSong(row) {
-            this.$message.success(`正在播放: ${row.name} - ${row.artist}`);
+            this.$emit('setSongListInfo', this.songListInfo, row.id, row);
         },
         // 跳转到歌单页面
         goToPlaylist(id) {
@@ -408,6 +414,24 @@ export default {
 .artist-playtime {
     font-size: 12px;
     color: #999;
+}
+
+// 操作按钮样式
+.action-btn {
+    margin: 0 5px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.play-btn {
+    background-color: #ecf5ff;
+    color: #409eff;
+    
+    &:hover {
+        background-color: #409eff;
+        color: white;
+        transform: scale(1.1);
+    }
 }
 
 ::v-deep .el-table {
