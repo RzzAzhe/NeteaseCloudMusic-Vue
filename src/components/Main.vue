@@ -523,12 +523,11 @@ import SearchPage from "./findMusic/search/SearchPage";
 
     /* 侧边栏Logo区域 */
     .sidebar-logo {
-        background: white;
+        background: #f5f5f5;
         height: 50px;
         display: flex;
         align-items: center;
-        padding-left: 15px;
-        border-bottom: 1px solid #e0e0e0;
+        padding-left: 20px;
         flex-shrink: 0;
         box-sizing: border-box;
 
@@ -567,7 +566,6 @@ import SearchPage from "./findMusic/search/SearchPage";
         align-items: center;
         padding-left: 20px;
         flex-shrink: 0;
-        border-bottom: 1px solid #e0e0e0;
 
         .search-input {
             width: 275px;
