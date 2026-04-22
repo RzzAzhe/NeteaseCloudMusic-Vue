@@ -26,6 +26,12 @@ import SearchBySong from "../components/findMusic/search/SearchBySong";
 import SearchBySinger from "../components/findMusic/search/SearchBySinger";
 import SearchByVideo from "../components/findMusic/search/SearchByVideo";
 import SearchByPlayList from "../components/findMusic/search/SearchByPlayList";
+// 新页面组件
+import Featured from "../components/findMusic/featured/Featured";
+import Favorite from "../components/findMusic/favorite/Favorite";
+import Recent from "../components/findMusic/recent/Recent";
+import CreatedPlaylists from "../components/findMusic/createdPlaylists/CreatedPlaylists";
+import CollectedPlaylists from "../components/findMusic/collectedPlaylists/CollectedPlaylists";
 
 Vue.use(VueRouter)
 
@@ -137,6 +143,31 @@ const routes = [
                         component: SearchByPlayList
                     },
                 ]
+            },
+            // 精选页面
+            {
+                path: '/featured',
+                component: Featured
+            },
+            // 我最喜欢的音乐页面
+            {
+                path: '/favorite',
+                component: Favorite
+            },
+            // 最近播放页面
+            {
+                path: '/recent',
+                component: Recent
+            },
+            // 创建的歌单页面
+            {
+                path: '/created-playlists',
+                component: CreatedPlaylists
+            },
+            // 收藏的歌单页面
+            {
+                path: '/collected-playlists',
+                component: CollectedPlaylists
             }
         ]
     }

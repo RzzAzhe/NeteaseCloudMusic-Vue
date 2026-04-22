@@ -12,6 +12,7 @@ import {
     MenuItem,
     Menu,
     MenuItemGroup,
+    Submenu,
     Carousel,
     CarouselItem,
     Image,
@@ -27,7 +28,11 @@ import {
     Pagination,
     Dialog,
     FormItem,
-    Form,Popover
+    Form,
+    Popover,
+    Tooltip,
+    RadioGroup,
+    RadioButton
 } from 'element-ui'
 
 Vue.use(Container)
@@ -40,6 +45,7 @@ Vue.use(Input)
 Vue.use(MenuItemGroup)
 Vue.use(Menu)
 Vue.use(MenuItem)
+Vue.use(Submenu)
 Vue.use(Carousel)
 Vue.use(Image)
 Vue.use(Card)
@@ -57,6 +63,9 @@ Vue.use(Dialog)
 Vue.use(Form)
 Vue.use(FormItem)
 Vue.use(Popover)
+Vue.use(Tooltip)
+Vue.use(RadioGroup)
+Vue.use(RadioButton)
 
 //原型链挂载
 Vue.prototype.$message = Message
