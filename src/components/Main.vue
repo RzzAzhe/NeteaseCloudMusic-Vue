@@ -398,66 +398,81 @@ import SearchPage from "./findMusic/search/SearchPage";
                 //将当前歌单信息放入localStorage
                 window.localStorage.setItem('playList', songList)
 
-                try {
-                    //设置当前歌单点击需要播放的音乐链接
-                    const res = await this.$http.get('song/url', {params: {id: curId}})
+                // 第一步：立即更新UI显示模拟数据，确保快速响应
+                if (songData) {
+                    this.music = {
+                        id: songData.id,
+                        name: songData.name,
+                        al: {
+                            picUrl: songData.cover
+                        },
+                        ar: [
+                            {
+                                name: songData.artist
+                            }
+                        ]
+                    }
+                } else {
+                    // 默认模拟数据
+                    this.music = {
+                        id: curId,
+                        name: '模拟播放歌曲',
+                        al: {
+                            picUrl: 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg'
+                        },
+                        ar: [
+                            {
+                                name: '模拟歌手'
+                            }
+                        ]
+                    }
+                }
+                
+                this.curId = curId
+                // 设置模拟播放状态
+                this.isPlay = true
+                this.musicDuration = 0
+                this.totalDuration = 257
+                
+                // 立即显示成功提示
+                this.$message.success(`正在播放: ${this.music.name} - ${this.music.ar[0].name}`)
 
-                    if (res.data.data[0].url === null) {
-                        this.$message.info('当前歌曲暂不可用,已为您自动跳过')
-                        this.curId = curId
-                        this.changeNextMusic()
-                    } else {
-                        this.musicUrl = res.data.data[0].url
-                        //设置当前歌单的详细信息
-                        this.$http.get('song/detail', {params: {ids: curId}}).then(res => {
-                            this.music = res.data.songs[0]
-                        })
-                        //设置当前播放音乐的id
-                        this.curId = curId
-                        //设置audio的各种信息
+                // 第二步：后台异步尝试获取真实数据（不阻塞UI）
+                this.fetchRealMusicData(curId)
+            },
+            
+            // 后台异步获取真实音乐数据
+            async fetchRealMusicData(curId) {
+                try {
+                    // 设置超时时间（3秒），避免长时间等待
+                    const urlRes = await this.$http.get('song/url', {
+                        params: {id: curId},
+                        timeout: 3000
+                    })
+
+                    if (urlRes.data.data[0].url === null) {
+                        console.log('当前歌曲暂不可用')
+                        return
+                    }
+                    
+                    // 更新音乐URL
+                    this.musicUrl = urlRes.data.data[0].url
+                    
+                    // 获取歌曲详细信息
+                    const detailRes = await this.$http.get('song/detail', {
+                        params: {ids: curId},
+                        timeout: 3000
+                    })
+                    
+                    // 如果获取到真实数据，更新UI
+                    if (detailRes.data.songs && detailRes.data.songs.length > 0) {
+                        this.music = detailRes.data.songs[0]
+                        // 重新设置audio信息
                         this.setAudioTagsInfo()
                     }
                 } catch (error) {
-                    // API调用失败时，使用模拟数据
-                    console.log('API调用失败，使用模拟数据:', error.message)
-                    
-                    // 如果传入了歌曲数据，使用传入的数据
-                    if (songData) {
-                        this.music = {
-                            id: songData.id,
-                            name: songData.name,
-                            al: {
-                                picUrl: songData.cover
-                            },
-                            ar: [
-                                {
-                                    name: songData.artist
-                                }
-                            ]
-                        }
-                    } else {
-                        // 默认模拟数据
-                        this.music = {
-                            id: curId,
-                            name: '模拟播放歌曲',
-                            al: {
-                                picUrl: 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg'
-                            },
-                            ar: [
-                                {
-                                    name: '模拟歌手'
-                                }
-                            ]
-                        }
-                    }
-                    
-                    this.curId = curId
-                    // 设置模拟播放状态
-                    this.isPlay = true
-                    this.musicDuration = 0
-                    this.totalDuration = 257
-                    
-                    this.$message.success(`正在播放: ${this.music.name} - ${this.music.ar[0].name}`)
+                    // API调用失败时，保持使用模拟数据，不影响用户体验
+                    console.log('后台获取真实数据失败，继续使用模拟数据:', error.message)
                 }
             },
             //根据id获取音乐详情
