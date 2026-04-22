@@ -22,12 +22,14 @@
                 <el-menu default-active="/diyRecommend" :router="true" class="sidebar-menu">
                     <!-- 推荐按钮 -->
                     <el-menu-item index="/diyRecommend">
-                        推荐
+                        <i class="el-icon-s-home"></i>
+                        <span>推荐</span>
                     </el-menu-item>
                     
                     <!-- 精选按钮 -->
                     <el-menu-item index="/featured">
-                        精选
+                        <i class="el-icon-star-on"></i>
+                        <span>精选</span>
                     </el-menu-item>
                     
                     <!-- 横线分隔符 -->
@@ -38,12 +40,14 @@
                     
                     <!-- 我最喜欢的音乐 -->
                     <el-menu-item index="/favorite">
-                        我最喜欢的音乐
+                        <i class="el-icon-heart"></i>
+                        <span>我最喜欢的音乐</span>
                     </el-menu-item>
                     
                     <!-- 最近播放 -->
                     <el-menu-item index="/recent">
-                        最近播放
+                        <i class="el-icon-time"></i>
+                        <span>最近播放</span>
                     </el-menu-item>
                     
                     <!-- 横线分隔符 -->
@@ -51,25 +55,34 @@
                     
                     <!-- 更多下拉菜单 -->
                     <el-submenu index="more">
-                        <template slot="title">更多</template>
+                        <template slot="title">
+                            <i class="el-icon-more"></i>
+                            <span>更多</span>
+                        </template>
                         <!-- 创建的歌单 -->
-                        <el-menu-item index="created-playlists">
+                        <el-menu-item index="/created-playlists">
+                            <i class="el-icon-folder-add"></i>
                             <span>创建的歌单</span>
                         </el-menu-item>
                         <el-menu-item :index="'/songlist/'+item.id" @click="changePlaylistId(item.id)"
                                       v-for="item in currentUserPlayList"
+                                      :key="item.id"
                                       v-if="!item.subscribed" class="sidebar-submenu-item">
-                            {{item.name}}
+                            <i class="el-icon-document"></i>
+                            <span>{{item.name}}</span>
                         </el-menu-item>
                         
                         <!-- 收藏的歌单 -->
-                        <el-menu-item index="collected-playlists">
+                        <el-menu-item index="/collected-playlists">
+                            <i class="el-icon-star-off"></i>
                             <span>收藏的歌单</span>
                         </el-menu-item>
                         <el-menu-item :index="'/songlist/'+item.id" @click="changePlaylistId(item.id)"
                                       v-for="item in currentUserPlayList"
+                                      :key="'collected-'+item.id"
                                       v-if="item.subscribed" class="sidebar-submenu-item">
-                            {{item.name}}
+                            <i class="el-icon-document"></i>
+                            <span>{{item.name}}</span>
                         </el-menu-item>
                     </el-submenu>
                 </el-menu>
@@ -184,7 +197,7 @@
                       style="cursor: context-menu;" @row-dblclick="playRightMusicList">
 
                 <el-table-column label="#" type="index">
-                    <template scope="scope">
+                    <template slot-scope="scope">
                         <img v-if="curId === scope.row.id" src="imgs/isPlay.png" alt="">
                         <p v-else>{{scope.$index+1}}</p>
                     </template>
