@@ -20,42 +20,58 @@
                 </div>
 
                 <el-menu default-active="/diyRecommend" :router="true" class="sidebar-menu">
-                    <el-menu-item-group>
-                        <template slot="title">推荐</template>
-                        <el-submenu index="findMusic">
-                            <template slot="title">
-                                <span>发现音乐</span>
-                            </template>
-                            <el-menu-item index="/diyRecommend">音乐推荐</el-menu-item>
-                            <el-menu-item index="/musicListPage">歌单推荐</el-menu-item>
-                            <el-menu-item index="/musicRank">排行榜</el-menu-item>
-                            <el-menu-item index="/singerList">歌手</el-menu-item>
-                            <el-menu-item index="/newMusicList">最新音乐</el-menu-item>
-                        </el-submenu>
-                        <el-menu-item index="/video">视频</el-menu-item>
-                    </el-menu-item-group>
-
-                    <el-menu-item-group>
-                        <template slot="title">我的音乐</template>
-                        <el-menu-item index="/cloudMusic">我的音乐云盘</el-menu-item>
-                    </el-menu-item-group>
-
-                    <el-menu-item-group>
-                        <template slot="title">创建的歌单</template>
+                    <!-- 推荐按钮 -->
+                    <el-menu-item index="/diyRecommend">
+                        推荐
+                    </el-menu-item>
+                    
+                    <!-- 精选按钮 -->
+                    <el-menu-item index="/featured">
+                        精选
+                    </el-menu-item>
+                    
+                    <!-- 横线分隔符 -->
+                    <div class="sidebar-divider"></div>
+                    
+                    <!-- 我的标题 -->
+                    <div class="sidebar-section-title">我的</div>
+                    
+                    <!-- 我最喜欢的音乐 -->
+                    <el-menu-item index="/favorite">
+                        我最喜欢的音乐
+                    </el-menu-item>
+                    
+                    <!-- 最近播放 -->
+                    <el-menu-item index="/recent">
+                        最近播放
+                    </el-menu-item>
+                    
+                    <!-- 横线分隔符 -->
+                    <div class="sidebar-divider"></div>
+                    
+                    <!-- 更多下拉菜单 -->
+                    <el-submenu index="more">
+                        <template slot="title">更多</template>
+                        <!-- 创建的歌单 -->
+                        <el-menu-item index="created-playlists">
+                            <span>创建的歌单</span>
+                        </el-menu-item>
                         <el-menu-item :index="'/songlist/'+item.id" @click="changePlaylistId(item.id)"
                                       v-for="item in currentUserPlayList"
-                                      v-if="!item.subscribed">{{item.name}}
+                                      v-if="!item.subscribed" class="sidebar-submenu-item">
+                            {{item.name}}
                         </el-menu-item>
-                    </el-menu-item-group>
-
-                    <el-menu-item-group>
-                        <template slot="title">收藏的歌单</template>
+                        
+                        <!-- 收藏的歌单 -->
+                        <el-menu-item index="collected-playlists">
+                            <span>收藏的歌单</span>
+                        </el-menu-item>
                         <el-menu-item :index="'/songlist/'+item.id" @click="changePlaylistId(item.id)"
                                       v-for="item in currentUserPlayList"
-                                      v-if="item.subscribed">{{item.name}}
+                                      v-if="item.subscribed" class="sidebar-submenu-item">
+                            {{item.name}}
                         </el-menu-item>
-                    </el-menu-item-group>
-
+                    </el-submenu>
                 </el-menu>
 
             </el-aside>
@@ -551,6 +567,26 @@ import SearchPage from "./findMusic/search/SearchPage";
         flex: 1;
         border-right: none;
         background-color: #f5f5f5;
+    }
+
+    /* 侧边栏分隔线 */
+    .sidebar-divider {
+        height: 1px;
+        background-color: #e0e0e0;
+        margin: 10px 20px;
+    }
+
+    /* 侧边栏分区标题 */
+    .sidebar-section-title {
+        padding: 10px 20px;
+        font-size: 13px;
+        color: #999;
+        font-weight: 500;
+    }
+
+    /* 侧边栏子菜单项 */
+    .sidebar-submenu-item {
+        padding-left: 30px !important;
     }
 
     /* 主内容容器 */
