@@ -26,6 +26,10 @@ import SearchBySong from "../components/findMusic/search/SearchBySong";
 import SearchBySinger from "../components/findMusic/search/SearchBySinger";
 import SearchByVideo from "../components/findMusic/search/SearchByVideo";
 import SearchByPlayList from "../components/findMusic/search/SearchByPlayList";
+// 新页面组件
+import Featured from "../components/findMusic/featured/Featured";
+import Favorite from "../components/findMusic/favorite/Favorite";
+import Recent from "../components/findMusic/recent/Recent";
 
 Vue.use(VueRouter)
 
@@ -137,6 +141,21 @@ const routes = [
                         component: SearchByPlayList
                     },
                 ]
+            },
+            // 精选页面
+            {
+                path: '/featured',
+                component: Featured
+            },
+            // 我最喜欢的音乐页面
+            {
+                path: '/favorite',
+                component: Favorite
+            },
+            // 最近播放页面
+            {
+                path: '/recent',
+                component: Recent
             }
         ]
     }
