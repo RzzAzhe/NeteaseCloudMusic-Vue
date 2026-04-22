@@ -550,6 +550,7 @@ import SearchPage from "./findMusic/search/SearchPage";
     .sidebar-menu {
         flex: 1;
         border-right: none;
+        background-color: #f5f5f5;
     }
 
     /* 主内容容器 */
@@ -696,7 +697,7 @@ import SearchPage from "./findMusic/search/SearchPage";
         display: flex;
         align-items: center;
         padding: 10px;
-        background-color: white;
+        background-color: #f5f5f5;
         border-right: 1px solid #e0e0e0;
         border-top: 1px solid rgb(230, 230, 230);
         box-sizing: border-box;
