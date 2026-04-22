@@ -19,10 +19,19 @@
                     <span>魔音灌耳</span>
                 </div>
 
-                <el-menu default-active="/findMusic" :router="true" class="sidebar-menu">
+                <el-menu default-active="/diyRecommend" :router="true" class="sidebar-menu">
                     <el-menu-item-group>
                         <template slot="title">推荐</template>
-                        <el-menu-item index="/findMusic">发现音乐</el-menu-item>
+                        <el-submenu index="findMusic">
+                            <template slot="title">
+                                <span>发现音乐</span>
+                            </template>
+                            <el-menu-item index="/diyRecommend">音乐推荐</el-menu-item>
+                            <el-menu-item index="/musicListPage">歌单推荐</el-menu-item>
+                            <el-menu-item index="/musicRank">排行榜</el-menu-item>
+                            <el-menu-item index="/singerList">歌手</el-menu-item>
+                            <el-menu-item index="/newMusicList">最新音乐</el-menu-item>
+                        </el-submenu>
                         <el-menu-item index="/video">视频</el-menu-item>
                     </el-menu-item-group>
 
@@ -507,15 +516,18 @@ import SearchPage from "./findMusic/search/SearchPage";
         border-right: 1px solid #e0e0e0;
         display: flex;
         flex-direction: column;
+        position: relative;
+        z-index: 50;
     }
 
     /* 侧边栏Logo区域 */
     .sidebar-logo {
-        background: rgb(198, 47, 47);
+        background: white;
         height: 50px;
         display: flex;
         align-items: center;
         padding-left: 15px;
+        border-bottom: 1px solid #e0e0e0;
 
         .logo {
             width: 25px;
@@ -527,7 +539,7 @@ import SearchPage from "./findMusic/search/SearchPage";
             font-size: 20px;
             font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
             font-weight: 500;
-            color: white;
+            color: rgb(198, 47, 47);
             margin-left: 10px;
         }
     }
@@ -546,12 +558,13 @@ import SearchPage from "./findMusic/search/SearchPage";
     }
 
     .el-header {
-        background: rgb(198, 47, 47);
+        background: white;
         height: 50px;
         display: flex;
         align-items: center;
         padding-left: 20px;
         flex-shrink: 0;
+        border-bottom: 1px solid #e0e0e0;
 
         .search-input {
             width: 275px;
@@ -559,10 +572,11 @@ import SearchPage from "./findMusic/search/SearchPage";
         }
 
         /deep/ .el-input__inner {
-            opacity: 0.4;
             width: 225px;
             height: 25px;
             border-radius: 12px;
+            background-color: #f5f5f5;
+            border: 1px solid #e0e0e0;
         }
 
         .searchBtn {
@@ -581,7 +595,7 @@ import SearchPage from "./findMusic/search/SearchPage";
 
         span {
             font-size: 17px;
-            color: white;
+            color: #333;
             line-height: 50px;
         }
 
@@ -609,7 +623,10 @@ import SearchPage from "./findMusic/search/SearchPage";
     }
 
     .el-menu {
-        height: 92%;
+        height: 100%;
+        padding-bottom: 150px;
+        box-sizing: border-box;
+        overflow-y: auto;
     }
 
     .el-card.is-always-shadow, .el-card.is-hover-shadow:focus, .el-card.is-hover-shadow:hover {
@@ -649,6 +666,19 @@ import SearchPage from "./findMusic/search/SearchPage";
         height: 150px;
         background-color: white;
         box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 主体区域 - 为底部播放器留出空间 */
+    :deep(.el-container) {
+        height: 100%;
+    }
+
+    .main-content-container {
+        padding-bottom: 150px;
+    }
+
+    /deep/ .el-main {
+        padding-bottom: 0;
     }
 
     /* 底部播放控制栏主容器 - 使用flex布局实现三栏布局 */
