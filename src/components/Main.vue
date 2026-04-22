@@ -110,11 +110,11 @@
             <div class="player-container">
                 <!--底部播放信息显示 - 左侧歌曲信息-->
                 <div class="song-info-left">
-                    <img :src="music.al.picUrl" alt="" @click="toMusicDetailPage"
+                    <img :src="music.al.picUrl || 'imgs/logo.png'" alt="" @click="toMusicDetailPage"
                          style="width: 60px;height: 63px;cursor:pointer;">
                     <div class="song-detail">
-                        <p class="song-name">{{music.name}}</p>
-                        <p class="artist-name">{{music.ar[0].name}}</p>
+                        <p class="song-name">{{music.name || '暂无播放'}}</p>
+                        <p class="artist-name">{{music.ar[0].name || '---'}}</p>
                     </div>
                 </div>
 
@@ -518,6 +518,7 @@ import SearchPage from "./findMusic/search/SearchPage";
         flex-direction: column;
         position: relative;
         z-index: 50;
+        box-sizing: border-box;
     }
 
     /* 侧边栏Logo区域 */
@@ -528,6 +529,8 @@ import SearchPage from "./findMusic/search/SearchPage";
         align-items: center;
         padding-left: 15px;
         border-bottom: 1px solid #e0e0e0;
+        flex-shrink: 0;
+        box-sizing: border-box;
 
         .logo {
             width: 25px;
@@ -697,6 +700,8 @@ import SearchPage from "./findMusic/search/SearchPage";
         padding: 10px;
         background-color: white;
         border-right: 1px solid #e0e0e0;
+        border-top: 1px solid rgb(230, 230, 230);
+        box-sizing: border-box;
     }
 
     .song-info-left .song-detail {

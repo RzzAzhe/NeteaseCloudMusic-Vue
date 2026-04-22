@@ -12,6 +12,7 @@ import {
     MenuItem,
     Menu,
     MenuItemGroup,
+    Submenu,
     Carousel,
     CarouselItem,
     Image,
@@ -40,6 +41,7 @@ Vue.use(Input)
 Vue.use(MenuItemGroup)
 Vue.use(Menu)
 Vue.use(MenuItem)
+Vue.use(Submenu)
 Vue.use(Carousel)
 Vue.use(Image)
 Vue.use(Card)
