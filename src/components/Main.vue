@@ -40,7 +40,7 @@
                     
                     <!-- 我最喜欢的音乐 -->
                     <el-menu-item index="/favorite">
-                        <i class="el-icon-heart"></i>
+                        <img src="imgs/heart.svg" alt="" class="sidebar-menu-icon">
                         <span>我最喜欢的音乐</span>
                     </el-menu-item>
                     
@@ -666,6 +666,13 @@ import SearchPage from "./findMusic/search/SearchPage";
     .el-menu-item {
         height: 45px;
         line-height: 3.45em;
+    }
+
+    .sidebar-menu-icon {
+        width: 18px;
+        height: 18px;
+        margin-right: 10px;
+        vertical-align: middle;
     }
 
     .el-menu-item.is-active {

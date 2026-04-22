@@ -30,7 +30,42 @@ export default {
     name: 'CreatedPlaylists',
     data() {
         return {
-            createdPlaylists: []
+            createdPlaylists: [],
+            // 固定测试数据
+            mockPlaylists: [
+                {
+                    id: 24381616,
+                    name: '我喜欢的音乐',
+                    coverImgUrl: 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
+                    trackCount: 128,
+                    subscribed: false,
+                    trackIds: [{ id: 186016 }, { id: 185809 }, { id: 186001 }]
+                },
+                {
+                    id: 75020936,
+                    name: '华语经典金曲',
+                    coverImgUrl: 'https://p2.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
+                    trackCount: 89,
+                    subscribed: false,
+                    trackIds: [{ id: 186025 }, { id: 185833 }]
+                },
+                {
+                    id: 93482934,
+                    name: '深夜治愈系',
+                    coverImgUrl: 'https://p3.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
+                    trackCount: 56,
+                    subscribed: false,
+                    trackIds: [{ id: 186029 }, { id: 186035 }]
+                },
+                {
+                    id: 84729302,
+                    name: '运动健身歌单',
+                    coverImgUrl: 'https://p4.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
+                    trackCount: 45,
+                    subscribed: false,
+                    trackIds: [{ id: 41500639 }]
+                }
+            ]
         }
     },
     created() {
@@ -49,7 +84,9 @@ export default {
         },
         loadPlaylists() {
             const currentUserPlayList = JSON.parse(window.localStorage.getItem('currentUserPlayList') || '[]')
-            this.createdPlaylists = currentUserPlayList.filter(item => !item.subscribed)
+            const filteredPlaylists = currentUserPlayList.filter(item => !item.subscribed)
+            // 如果没有真实数据，使用测试数据
+            this.createdPlaylists = filteredPlaylists.length > 0 ? filteredPlaylists : this.mockPlaylists
         },
         goToPlaylist(id) {
             this.$router.push(`/songlist/${id}`)
