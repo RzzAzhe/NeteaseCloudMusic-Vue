@@ -30,6 +30,8 @@ import SearchByPlayList from "../components/findMusic/search/SearchByPlayList";
 import Featured from "../components/findMusic/featured/Featured";
 import Favorite from "../components/findMusic/favorite/Favorite";
 import Recent from "../components/findMusic/recent/Recent";
+import CreatedPlaylists from "../components/findMusic/createdPlaylists/CreatedPlaylists";
+import CollectedPlaylists from "../components/findMusic/collectedPlaylists/CollectedPlaylists";
 
 Vue.use(VueRouter)
 
@@ -156,6 +158,16 @@ const routes = [
             {
                 path: '/recent',
                 component: Recent
+            },
+            // 创建的歌单页面
+            {
+                path: '/created-playlists',
+                component: CreatedPlaylists
+            },
+            // 收藏的歌单页面
+            {
+                path: '/collected-playlists',
+                component: CollectedPlaylists
             }
         ]
     }
