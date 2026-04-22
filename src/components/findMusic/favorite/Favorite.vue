@@ -27,8 +27,12 @@
                 <el-table-column label="时长" prop="duration" width="100" align="center"></el-table-column>
                 <el-table-column label="操作" width="150" align="center">
                     <template slot-scope="scope">
-                        <el-button size="mini" type="primary" @click="playSong(scope.row)">播放</el-button>
-                        <el-button size="mini" type="danger" @click="removeFavorite(scope.$index)">取消收藏</el-button>
+                        <el-tooltip content="播放" placement="top">
+                            <el-button size="mini" icon="el-icon-video-play" class="action-btn play-btn" @click="playSong(scope.row)" circle></el-button>
+                        </el-tooltip>
+                        <el-tooltip content="取消收藏" placement="top">
+                            <el-button size="mini" icon="el-icon-delete" class="action-btn remove-btn" @click="removeFavorite(scope.$index)" circle></el-button>
+                        </el-tooltip>
                     </template>
                 </el-table-column>
             </el-table>
@@ -55,10 +59,10 @@ export default {
     name: 'Favorite',
     data() {
         return {
-            // 收藏的歌曲固定数据
+            // 收藏的歌曲固定数据（使用真实的网易云音乐歌曲ID）
             favoriteSongs: [
                 {
-                    id: 1,
+                    id: 186016,
                     name: '晴天',
                     artist: '周杰伦',
                     album: '叶惠美',
@@ -66,7 +70,7 @@ export default {
                     duration: '04:29'
                 },
                 {
-                    id: 2,
+                    id: 185809,
                     name: '夜曲',
                     artist: '周杰伦',
                     album: '十一月的萧邦',
@@ -74,7 +78,7 @@ export default {
                     duration: '03:46'
                 },
                 {
-                    id: 3,
+                    id: 186001,
                     name: '青花瓷',
                     artist: '周杰伦',
                     album: '我很忙',
@@ -82,7 +86,7 @@ export default {
                     duration: '03:59'
                 },
                 {
-                    id: 4,
+                    id: 186025,
                     name: '七里香',
                     artist: '周杰伦',
                     album: '七里香',
@@ -90,7 +94,7 @@ export default {
                     duration: '04:59'
                 },
                 {
-                    id: 5,
+                    id: 185833,
                     name: '稻香',
                     artist: '周杰伦',
                     album: '魔杰座',
@@ -98,7 +102,7 @@ export default {
                     duration: '03:43'
                 },
                 {
-                    id: 6,
+                    id: 41500639,
                     name: '告白气球',
                     artist: '周杰伦',
                     album: '周杰伦的床边故事',
@@ -106,7 +110,7 @@ export default {
                     duration: '03:26'
                 },
                 {
-                    id: 7,
+                    id: 186029,
                     name: '烟花易冷',
                     artist: '周杰伦',
                     album: '跨时代',
@@ -114,7 +118,7 @@ export default {
                     duration: '04:23'
                 },
                 {
-                    id: 8,
+                    id: 186035,
                     name: '红尘客栈',
                     artist: '周杰伦',
                     album: '12新作',
@@ -163,10 +167,16 @@ export default {
             ]
         }
     },
+    computed: {
+        // 所有收藏歌曲的ID列表
+        songListInfo() {
+            return this.favoriteSongs.map(song => song.id);
+        }
+    },
     methods: {
         // 播放歌曲
         playSong(row) {
-            this.$message.success(`正在播放: ${row.name} - ${row.artist}`);
+            this.$emit('setSongListInfo', this.songListInfo, row.id);
         },
         // 取消收藏
         removeFavorite(index) {
@@ -273,6 +283,35 @@ export default {
 .playlist-count {
     font-size: 12px;
     color: #999;
+}
+
+// 操作按钮样式
+.action-btn {
+    margin: 0 5px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.play-btn {
+    background-color: #ecf5ff;
+    color: #409eff;
+    
+    &:hover {
+        background-color: #409eff;
+        color: white;
+        transform: scale(1.1);
+    }
+}
+
+.remove-btn {
+    background-color: #fef0f0;
+    color: #f56c6c;
+    
+    &:hover {
+        background-color: #f56c6c;
+        color: white;
+        transform: scale(1.1);
+    }
 }
 
 ::v-deep .el-table {

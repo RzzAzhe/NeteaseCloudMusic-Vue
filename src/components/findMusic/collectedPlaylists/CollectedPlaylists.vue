@@ -30,7 +30,58 @@ export default {
     name: 'CollectedPlaylists',
     data() {
         return {
-            collectedPlaylists: []
+            collectedPlaylists: [],
+            // 固定测试数据
+            mockPlaylists: [
+                {
+                    id: 12345678,
+                    name: '经典老歌回忆',
+                    coverImgUrl: 'https://p1.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
+                    trackCount: 156,
+                    subscribed: true,
+                    trackIds: [{ id: 186016 }, { id: 185809 }]
+                },
+                {
+                    id: 23456789,
+                    name: '治愈系轻音乐精选',
+                    coverImgUrl: 'https://p2.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
+                    trackCount: 89,
+                    subscribed: true,
+                    trackIds: [{ id: 186001 }, { id: 186025 }]
+                },
+                {
+                    id: 34567890,
+                    name: '运动健身必备歌单',
+                    coverImgUrl: 'https://p3.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
+                    trackCount: 67,
+                    subscribed: true,
+                    trackIds: [{ id: 185833 }, { id: 41500639 }]
+                },
+                {
+                    id: 45678901,
+                    name: '深夜电台精选',
+                    coverImgUrl: 'https://p4.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
+                    trackCount: 124,
+                    subscribed: true,
+                    trackIds: [{ id: 186029 }, { id: 186035 }]
+                },
+                {
+                    id: 56789012,
+                    name: '摇滚精神不朽',
+                    coverImgUrl: 'https://p5.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
+                    trackCount: 78,
+                    subscribed: true,
+                    trackIds: [{ id: 186016 }]
+                },
+                {
+                    id: 67890123,
+                    name: '欧美热单TOP50',
+                    coverImgUrl: 'https://p6.music.126.net/6y-UleORITEDbvrOLV0Q8A==/5639395138885805.jpg',
+                    trackCount: 200,
+                    subscribed: true,
+                    trackIds: [{ id: 185809 }]
+                }
+            ]
         }
     },
     created() {
@@ -49,7 +100,9 @@ export default {
         },
         loadPlaylists() {
             const currentUserPlayList = JSON.parse(window.localStorage.getItem('currentUserPlayList') || '[]')
-            this.collectedPlaylists = currentUserPlayList.filter(item => item.subscribed)
+            const filteredPlaylists = currentUserPlayList.filter(item => item.subscribed)
+            // 如果没有真实数据，使用测试数据
+            this.collectedPlaylists = filteredPlaylists.length > 0 ? filteredPlaylists : this.mockPlaylists
         },
         goToPlaylist(id) {
             this.$router.push(`/songlist/${id}`)
